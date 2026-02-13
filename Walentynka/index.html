@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>💖 Walentynka 💖</title>
+<style>
+body {
+    background: linear-gradient(135deg, #ffb6c1, pink);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding-top: 80px;
+    overflow: hidden;
+}
+h1, h2 {
+    color: #b30059;
+}
+button, input {
+    font-size: 20px;
+    padding: 12px 24px;
+    margin: 15px;
+    border-radius: 10px;
+    border: none;
+}
+#yes {
+    background: #ff3366;
+    color: white;
+}
+#no {
+    position: absolute;
+    background: #ccc;
+    color: #555;
+    pointer-events: none;
+}
+.heart {
+    position: fixed;
+    font-size: 30px;
+    animation: float 3s linear forwards;
+}
+@keyframes float {
+    from { bottom: -50px; opacity: 1; }
+    to { bottom: 100%; opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h1>Czy zostaniesz moją walentynką? 💘</h1>
+<h2>Jesteśmy razem już <strong>535 dni</strong> ❤️</h2>
+
+<input id="name" placeholder="Wpisz swoje imię 💕">
+<br>
+
+<button id="yes" onclick="yes()">TAK ❤️</button>
+<button id="no">NIE 💔</button>
+
+<!-- 🎵 TWOJA MUZYKA -->
+<audio id="music" loop>
+  <source src="primabalerina.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+// start muzyki po interakcji
+window.addEventListener("click", () => {
+    music.play().catch(() => {});
+});
+
+// NIE ucieka non stop
+setInterval(() => {
+    const btn = document.getElementById("no");
+    btn.style.top = Math.random() * 80 + "vh";
+    btn.style.left = Math.random() * 80 + "vw";
+}, 400);
+
+function yes() {
+    const name = document.getElementById("name").value.trim().toLowerCase();
+
+    let message = "<h1>Kocham Cię najmocniej na świecie 💖</h1>";
+
+    if (name === "julka") {
+        message = "<h1>Julka jesteś najlepszą żoną na świecie ❤️</h1>";
+    }
+
+    document.body.innerHTML = message + "<h2>535 dni razem i każdy bedzie dla nas coraz lepszy, dziękuje za wszystko  💕</h2>";
+    music.play();
+
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
